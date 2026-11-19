@@ -1,0 +1,67 @@
+{
+  "type": "perceptron",
+  "poids": [
+    0.18885765986429634,
+    0.18416152017837054,
+    0.09911616007434464,
+    0.02871345563752655,
+    -0.2058473787583584,
+    -1.3061611608496182,
+    0.2583813271126923,
+    -0.09959313354505663,
+    -0.09923234293661506,
+    -0.1994817351863616,
+    -0.001598128043739254,
+    -0.0522539934884263,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biais": 0.057466863033856334,
+  "taux_apprentissage": 0.1,
+  "statistiques": {
+    "exemples": 22107,
+    "erreurs": 6814,
+    "caracteristiques": [
+      "rapprochement",
+      "alignement",
+      "avance",
+      "vitesse",
+      "bloque",
+      "chute",
+      "tapis_favorable",
+      "obstacle_devant",
+      "rotation_opposee",
+      "position_deja_visee",
+      "action_repetee",
+      "rotation_sans_avancer"
+    ],
+    "epoques": 56,
+    "reussite_moyenne_evaluation": 1.0,
+    "precision_moyenne": 0.873,
+    "parties_plateau": 300,
+    "regle_plateau": "main",
+    "evaluation_plateau_avant": {
+      "parties": 50,
+      "victoires_drapeaux": 0.14,
+      "parties_terminees": 1.0,
+      "cartes_moyennes": 176.52,
+      "drapeaux_captures_moyens": 2.34,
+      "chutes_par_partie": 0.18,
+      "morts_tir_par_partie": 2.1,
+      "taux_erreur": 0.4658648744251857
+    },
+    "evaluation_plateau_apres": {
+      "parties": 50,
+      "victoires_drapeaux": 0.46,
+      "parties_terminees": 1.0,
+      "cartes_moyennes": 138.46,
+      "drapeaux_captures_moyens": 2.6,
+      "chutes_par_partie": 0.1,
+      "morts_tir_par_partie": 1.78,
+      "taux_erreur": 0.2900867976244861
+    },
+    "description": "Modèle de référence : 12 caractéristiques (sans perception des ennemis), règle main, 300 parties ; les 4 poids ennemis valent 0."
+  }
+}

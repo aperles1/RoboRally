@@ -1,0 +1,12 @@
+﻿experience,type,modele_teste,adversaire,caracteristiques,regle,cout_degat,gain_touche,parties,victoires,part_victoires,ic95_bas,ic95_haut,z,chutes_par_partie,mains_non_optimales
+1_regle_main_contre_carte,duel,"main, départ poids nuls","carte, départ poids nuls",12,main,,,400,210,0.525,0.4761,0.5739,1.0,,
+1_regle_main_contre_carte,duel,"main, départ modèle des niveaux","carte, départ modèle des niveaux",12,main,,,400,215,0.5375,0.4886,0.5864,1.5,,
+2_caracteristiques_ennemis,duel,16 caractéristiques (livré),12 caractéristiques,16,main,2,1,800,405,0.5062,0.4716,0.5409,0.35,,
+3_couts_des_tirs,duel,"16 caractéristiques, coûts 0/0",12 caractéristiques,16,main,0,0,400,179,0.4475,0.3988,0.4962,-2.1,,
+3_couts_des_tirs,duel,"16 caractéristiques, coûts 1/1",12 caractéristiques,16,main,1,1,400,201,0.5025,0.4535,0.5515,0.1,,
+3_couts_des_tirs,duel,"16 caractéristiques, coûts 1/2",12 caractéristiques,16,main,1,2,400,208,0.52,0.471,0.569,0.8,,
+3_couts_des_tirs,duel,"16 caractéristiques, coûts 3/1",12 caractéristiques,16,main,3,1,400,198,0.495,0.446,0.544,-0.2,,
+1_regle_main_contre_carte,evaluation_meme_modele,"carte, départ poids nuls",lui-même,12,carte,,,400,170,0.425,0.3766,0.4734,,0.215,0.356
+1_regle_main_contre_carte,evaluation_meme_modele,"carte, départ modèle des niveaux",lui-même,12,carte,,,400,162,0.405,0.3569,0.4531,,0.223,0.358
+1_regle_main_contre_carte,evaluation_meme_modele,"main, départ poids nuls",lui-même,12,main,,,400,148,0.37,0.3227,0.4173,,0.165,0.31
+1_regle_main_contre_carte,evaluation_meme_modele,"main, départ modèle des niveaux",lui-même,12,main,,,400,154,0.385,0.3373,0.4327,,0.175,0.309

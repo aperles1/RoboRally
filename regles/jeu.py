@@ -187,47 +187,6 @@ class Jeu:
         """
         return self._passage_possible(x, y, direction)
 
-    def tableau_plateau(self):
-        """
-        Role : transforme chaque case, robot, drapeau et mur en 16 indicateurs (vide, trou, bonus, réparation, tapis, robots, drapeaux et murs).
-        Entrees : aucun.
-        Sorties : tableau encodé (`list[list[list[float]]]`).
-        Pré-requis : les dimensions de `cases` doivent correspondre au plateau.
-        """
-        tableau = []
-        for y, ligne in enumerate(self.cases):
-            ligne_encodee = []
-            for x, case in enumerate(ligne):
-                vecteur = [0.0] * 16
-                index_type = {
-                    TypeCase.VIDE: 0,
-                    TypeCase.TROU: 1,
-                    TypeCase.BONUS: 2,
-                    TypeCase.REPARATION: 3,
-                    TypeCase.TAPIS_NORD: 4,
-                    TypeCase.TAPIS_EST: 5,
-                    TypeCase.TAPIS_SUD: 6,
-                    TypeCase.TAPIS_OUEST: 7,
-                }[case.type_case]
-                vecteur[index_type] = 1.0
-                # Un seul robot peut occuper une case dans l'état normal du jeu.
-                robots = [robot for robot in self.robots if not robot.est_detruit]
-                robot_sur_case = next(
-                    (robot for robot in robots if (robot.x, robot.y) == (x, y)),
-                    None,
-                )
-                if robot_sur_case is not None:
-                    vecteur[8 if robot_sur_case.couleur == "bleu" else 9] = 1.0
-                for drapeau, drapeau_x, drapeau_y in self.drapeaux:
-                    if (x, y) == (drapeau_x, drapeau_y):
-                        vecteur[10 if drapeau.couleur == "neutre" else 11] = 1.0
-                for index_mur, direction in enumerate(Direction):
-                    if case.a_un_mur(direction):
-                        vecteur[12 + index_mur] = 1.0
-                ligne_encodee.append(vecteur)
-            tableau.append(ligne_encodee)
-        return tableau
-
     def jouer_carte_actuelle(self, jouer):
         """
         Role : retire la carte, déplace et fait tirer le robot si demandé, puis actualise la victoire.
@@ -324,7 +283,6 @@ class Jeu:
         Sorties : déplacement effectué (`bool`).
         Pré-requis : la nouvelle position doit être libre.
         """
-        ancienne = (robot.x, robot.y)
         nouvelle = (
             robot.x + direction.value[0],
             robot.y + direction.value[1],

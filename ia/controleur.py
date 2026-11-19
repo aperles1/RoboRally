@@ -1,3 +1,15 @@
+"""
+Auteur : Perles Alexis
+Date de dernière modification : 18/11/2026
+Contenu : Contrôleur qui fait décider le perceptron, sans exploration aléatoire.
+
+Deux façons de décider :
+- mode test : le robot dispose de toutes les actions ; le perceptron choisit celle
+  dont l'activation est la plus grande (choisir_action) ;
+- mode jeu : le robot tire 5 cartes et en garde 3 ; le perceptron note chaque main
+  en additionnant ses activations le long de la séquence simulée (tirer_et_choisir_cartes).
+"""
+
 from itertools import combinations
 
 from entites.carte import tirer_main
@@ -8,201 +20,195 @@ from ia.caracteristiques import (
     preparer_contexte,
 )
 from ia.perceptron import Perceptron
-from ia.reseau_neurones import ReseauNeurones
-from ia.simulation import _simuler, combinaison, prochaine_action
+from ia.simulation import _simuler
 
-
-POIDS_INITIAUX = (
-    3.0, 2.0, -1.0, 1.0, -0.5, 0.3,
-    2.0, -2.0, -1.0, -1.5, -2.0,
+ACTIONS = (
+    ActionCarte.AVANCER,
+    ActionCarte.TOURNER_DROITE,
+    ActionCarte.TOURNER_GAUCHE,
 )
-if len(POIDS_INITIAUX) != len(NOMS_CARACTERISTIQUES):
-    raise ValueError("Les poids initiaux ne correspondent pas aux caractéristiques.")
+VITESSE_NEUTRE = 50  # en mode test toutes les actions ont la même vitesse
+
+
+def trier_par_vitesse(cartes):
+    """
+    Role : trie des cartes par vitesse décroissante (ordre dans lequel elles seront jouées).
+    Entrees : cartes (iterable) : cartes à trier
+    Sorties : list : cartes triées
+    Pré-requis : chaque carte possède une vitesse
+    """
+    return sorted(cartes, key=lambda carte: carte.vitesse, reverse=True)
 
 
 class ControleurRobot:
-    def __init__(self, perceptron=None, reseau=False):
+    """Contrôleur dont toutes les décisions viennent du perceptron."""
+
+    def __init__(self, perceptron=None):
         """
-        Role : initialise un contrôleur de robot.
-        Entrees : perceptron (Perceptron ou ReseauNeurones) ou aucune, reseau (booléen)
+        Role : initialise un contrôleur avec un perceptron (poids nuls par défaut).
+        Entrees : perceptron (Perceptron) ou aucun
         Sorties : aucune
-        Pré-requis : le modèle doit avoir les caractéristiques attendues
+        Pré-requis : le perceptron doit avoir un poids par caractéristique
         """
-        if perceptron is not None and reseau:
-            raise ValueError("Un modèle fourni ne peut pas être remplacé.")
-        if perceptron is not None:
-            self.perceptron = perceptron
-        elif reseau:
-            self.perceptron = ReseauNeurones(
-                nombre_entrees=len(NOMS_CARACTERISTIQUES)
+        self.perceptron = perceptron or Perceptron([0.0] * len(NOMS_CARACTERISTIQUES))
+        if len(self.perceptron.poids) != len(NOMS_CARACTERISTIQUES):
+            raise ValueError(
+                f"Le modèle a {len(self.perceptron.poids)} poids, "
+                f"il en faut {len(NOMS_CARACTERISTIQUES)} (un par caractéristique)."
             )
-        else:
-            self.perceptron = Perceptron(POIDS_INITIAUX)
-        self.epsilon = 0.0
         self._contextes_tour = {}
-        if isinstance(self.perceptron, ReseauNeurones):
-            nombre_entrees = self.perceptron.nombre_entrees
-        else:
-            nombre_entrees = len(self.perceptron.poids)
-        if nombre_entrees == 22:
-            if isinstance(self.perceptron, ReseauNeurones):
-                self.perceptron.poids_caches = [
-                    poids[:len(NOMS_CARACTERISTIQUES)]
-                    for poids in self.perceptron.poids_caches
-                ]
-                self.perceptron.nombre_entrees = len(NOMS_CARACTERISTIQUES)
-            else:
-                self.perceptron.poids = self.perceptron.poids[
-                    :len(NOMS_CARACTERISTIQUES)
-                ]
-            nombre_entrees = len(NOMS_CARACTERISTIQUES)
-        if nombre_entrees != len(NOMS_CARACTERISTIQUES):
-            raise ValueError("Le modèle JSON n'utilise pas les bonnes caractéristiques.")
+        # Fonction appelée après chaque choix de main (utilisée par l'entraînement par main) :
+        # observateur(jeu, robot, candidats, indice_choisi).
+        self.observateur = None
 
-    def extraire_caracteristiques(self, jeu, robot, carte, cartes_precedentes=()):
-        """
-        Role : extrait les caractéristiques d’une carte.
-        Entrees : jeu (Jeu), robot (Robot), carte (Carte), cartes_precedentes (itérable)
-        Sorties : liste de caractéristiques
-        Pré-requis : le jeu et le robot doivent être valides
-        """
-        actions = [carte_precedente.action for carte_precedente in cartes_precedentes]
-        return extraire_caracteristiques(
-            jeu, robot, carte.action, carte.vitesse, actions,
-            self._contextes_tour.get(id(robot)),
-        )
+    # ----- mode test : toutes les actions disponibles -----
 
-    def score_carte(self, jeu, robot, carte, cartes_precedentes=()):
+    def scores_actions(self, jeu, robot, actions_precedentes=()):
         """
-        Role : calcule le score d’une carte.
-        Entrees : jeu (Jeu), robot (Robot), carte (Carte), cartes_precedentes (itérable)
+        Role : calcule les caractéristiques et l'activation de chacune des trois actions.
+        Entrees : jeu (Jeu), robot (Robot), actions_precedentes (séquence d'ActionCarte)
+        Sorties : liste de triplets (action, activation, caractéristiques)
+        Pré-requis : le robot est actif
+        """
+        contexte = preparer_contexte(jeu, robot)
+        resultat = []
+        for action in ACTIONS:
+            caracteristiques = extraire_caracteristiques(
+                jeu, robot, action, VITESSE_NEUTRE, actions_precedentes, contexte,
+            )
+            resultat.append((action, self.perceptron.calculer(caracteristiques), caracteristiques))
+        return resultat
+
+    def choisir_action(self, jeu, robot, actions_precedentes=()):
+        """
+        Role : choisit l'action de plus grande activation (égalité : Avancer, puis Droite, puis Gauche).
+        Entrees : jeu (Jeu), robot (Robot), actions_precedentes (séquence d'ActionCarte)
+        Sorties : triplet (action, activation, caractéristiques)
+        Pré-requis : le robot est actif
+        """
+        meilleur = None
+        for candidat in self.scores_actions(jeu, robot, actions_precedentes):
+            if meilleur is None or candidat[1] > meilleur[1]:
+                meilleur = candidat
+        return meilleur
+
+    # ----- mode jeu : 5 cartes tirées, 3 gardées -----
+
+    def score_carte(self, jeu, robot, carte, cartes_precedentes=(), etat_initial=None):
+        """
+        Role : calcule l'activation du perceptron pour une carte.
+        Entrees : jeu (Jeu), robot (Robot), carte (Carte), cartes_precedentes (itérable de Carte), etat_initial (x, y, orientation) ou aucun
         Sorties : flottant
         Pré-requis : la carte doit être compatible avec le contrôleur
         """
-        if self._rotation_interdite(robot, carte):
-            return -1000.0
-        return self.perceptron.calculer(
-            self.extraire_caracteristiques(
-                jeu, robot, carte, cartes_precedentes
-            )
-        )
+        actions = [precedente.action for precedente in cartes_precedentes]
+        return self.perceptron.calculer(extraire_caracteristiques(
+            jeu, robot, carte.action, carte.vitesse, actions,
+            self._contextes_tour.get(id(robot)), etat_initial,
+        ))
+
+    def caracteristiques_sequence(self, jeu, robot, cartes):
+        """
+        Role : calcule les caractéristiques de chaque carte d'une main dans l'état simulé où elle sera jouée.
+        Entrees : jeu (Jeu), robot (Robot), cartes (itérable de Carte)
+        Sorties : liste de couples (carte, caractéristiques) dans l'ordre de jeu
+        Pré-requis : le robot est actif
+        """
+        resultat = []
+        precedentes = []
+        etat = (robot.x, robot.y, robot.orientation)
+        for carte in trier_par_vitesse(cartes):
+            resultat.append((carte, extraire_caracteristiques(
+                jeu, robot, carte.action, carte.vitesse,
+                [precedente.action for precedente in precedentes],
+                self._contextes_tour.get(id(robot)), etat,
+            )))
+            suivant = _simuler(jeu, etat[0], etat[1], etat[2], carte.action)
+            if suivant is not None:
+                etat = suivant
+            precedentes.append(carte)
+        return resultat
+
+    def _scores_sequence(self, jeu, robot, cartes):
+        """
+        Role : note chaque carte d'une main dans l'état simulé où elle sera jouée.
+        Entrees : jeu (Jeu), robot (Robot), cartes (itérable de Carte)
+        Sorties : liste de couples (carte, activation) dans l'ordre de jeu
+        Pré-requis : le robot est actif
+        """
+        return [
+            (carte, self.perceptron.calculer(caracteristiques))
+            for carte, caracteristiques in self.caracteristiques_sequence(jeu, robot, cartes)
+        ]
 
     def cartes_avec_scores(self, jeu, robot):
         """
-        Role : associe un score à chaque carte du robot.
+        Role : associe un score à chaque carte de la main du robot (affichage).
         Entrees : jeu (Jeu), robot (Robot)
         Sorties : liste de couples carte-score
         Pré-requis : le robot doit avoir une main
         """
-        cartes = sorted(
-            jeu.mains.get(id(robot), []),
-            key=lambda carte: carte.vitesse,
-            reverse=True,
-        )
-        resultat = []
-        precedentes = []
-        contexte = self._contextes_tour.get(id(robot))
-        for carte in cartes:
-            resultat.append((
-                carte,
-                self.perceptron.calculer(extraire_caracteristiques(
-                    jeu, robot, carte.action, carte.vitesse,
-                    [carte_precedente.action for carte_precedente in precedentes],
-                    contexte,
-                )),
-            ))
-            precedentes.append(carte)
-        return resultat
-
-    def tirer_et_choisir_cartes(self, jeu, robot):
-        """
-        Role : tire et sélectionne les meilleures cartes.
-        Entrees : jeu (Jeu), robot (Robot)
-        Sorties : liste de cartes
-        Pré-requis : le jeu doit fournir une source aléatoire
-        """
-        cartes = tirer_main(jeu.aleatoire, jeu.CARTES_A_TIRER)
-        choix = min(jeu.CARTES_PAR_ROBOT, len(cartes))
-        if self.epsilon and jeu.aleatoire.random() < self.epsilon:
-            main = jeu.aleatoire.sample(cartes, choix)
-            return sorted(main, key=lambda carte: carte.vitesse, reverse=True)
-        meilleure_main = max(
-            # On évalue les combinaisons plutôt que chaque carte isolée :
-            # l'ordre et les actions précédentes influencent la main complète.
-            combinations(cartes, choix),
-            key=lambda main: self._score_main(jeu, robot, main),
-        )
-        return sorted(meilleure_main, key=lambda carte: carte.vitesse, reverse=True)
+        return self._scores_sequence(jeu, robot, jeu.mains.get(id(robot), []))
 
     def _score_main(self, jeu, robot, cartes):
         """
-        Role : calcule le score d’une main de cartes.
+        Role : additionne les activations des cartes d'une main.
         Entrees : jeu (Jeu), robot (Robot), cartes (itérable)
         Sorties : flottant
         Pré-requis : les cartes doivent être valides
         """
-        cartes = sorted(cartes, key=lambda carte: carte.vitesse, reverse=True)
-        contexte = self._contextes_tour.get(id(robot)) or preparer_contexte(jeu, robot)
-        score = 0.0
-        precedentes = []
-        position = (robot.x, robot.y)
-        orientation = robot.orientation
-        for carte in cartes:
-            # La simulation permet d'estimer l'effet de toute la main avant
-            # de la jouer réellement, notamment sur les tapis et les trous.
-            score += self.score_carte(jeu, robot, carte, precedentes)
-            etat = _simuler(
-                jeu, position[0], position[1], orientation, carte.action
-            )
-            if etat is None:
-                score -= 5.0
-            else:
-                position = etat[:2]
-                orientation = etat[2]
-            precedentes.append(carte)
-        distance_finale = abs(
-            position[0] - contexte["objectif"][0]
-        ) + abs(position[1] - contexte["objectif"][1])
-        # Plus la distance finale est petite, plus la main est intéressante.
-        score -= distance_finale
-        score -= 0.5 * sum(
-            carte.action != ActionCarte.AVANCER for carte in cartes
-        )
-        return score
+        return sum(score for _, score in self._scores_sequence(jeu, robot, cartes))
 
-    def _rotation_interdite(self, robot, carte):
+    def mains_candidates(self, jeu, robot, cartes):
         """
-        Role : indique si une rotation est interdite.
-        Entrees : robot (Robot), carte (Carte)
-        Sorties : booléen
-        Pré-requis : le robot doit fournir son historique d’actions
+        Role : décrit chaque main possible (combinaison de 3 cartes parmi celles tirées).
+        Entrees : jeu (Jeu), robot (Robot), cartes (list de Carte) : cartes tirées
+        Sorties : liste de couples (main triée par vitesse, Phi) où Phi est la somme des
+                  caractéristiques des cartes de la main, chacune dans son état simulé
+        Pré-requis : le robot est actif
         """
-        rotations = ("Tourner à droite", "Tourner à gauche")
-        return (
-            carte.action.value in rotations
-            and len(robot.actions_recentes) >= 2
-            and all(
-                action.value in rotations
-                for action in robot.actions_recentes[-2:]
-            )
-        )
+        choix = min(jeu.CARTES_PAR_ROBOT, len(cartes))
+        candidats = []
+        for combinaison in combinations(cartes, choix):
+            sequence = self.caracteristiques_sequence(jeu, robot, combinaison)
+            phi = [sum(valeurs) for valeurs in zip(*(x for _, x in sequence))]
+            candidats.append(([carte for carte, _ in sequence], phi))
+        return candidats
+
+    def tirer_et_choisir_cartes(self, jeu, robot):
+        """
+        Role : tire 5 cartes et garde la combinaison de 3 que le perceptron note le mieux.
+               Score d'une main = somme des activations de ses cartes = n * b + w . Phi(main).
+        Entrees : jeu (Jeu), robot (Robot)
+        Sorties : liste de cartes triées par vitesse
+        Pré-requis : le jeu doit fournir une source aléatoire
+        """
+        cartes = tirer_main(jeu.aleatoire, jeu.CARTES_A_TIRER)
+        candidats = self.mains_candidates(jeu, robot, cartes)
+        if not candidats:
+            return []
+        poids, biais = self.perceptron.poids_decision()
+        nombre = len(candidats[0][0])
+        scores = [nombre * biais + sum(w * x for w, x in zip(poids, phi)) for _, phi in candidats]
+        choisie = max(range(len(candidats)), key=scores.__getitem__)
+        if self.observateur is not None:
+            self.observateur(jeu, robot, candidats, choisie)
+        return candidats[choisie][0]
 
     def preparer_cartes(self, jeu, robots=None):
         """
-        Role : prépare les cartes des robots actifs.
+        Role : prépare les cartes des robots actifs demandés (tous si robots vaut None).
         Entrees : jeu (Jeu), robots (itérable) ou aucune
         Sorties : dictionnaire de cartes
         Pré-requis : le contrôleur doit être initialisé
         """
-        actifs = robots or [robot for robot in jeu.robots if not robot.est_detruit]
+        if robots is None:
+            robots = jeu.robots
+        actifs = [robot for robot in robots if not robot.est_detruit]
         self._contextes_tour = {
-            id(robot): preparer_contexte(jeu, robot)
-            for robot in actifs
+            id(robot): preparer_contexte(jeu, robot) for robot in actifs
         }
-        return {
-            id(robot): self.tirer_et_choisir_cartes(jeu, robot)
-            for robot in actifs
-        }
+        return {id(robot): self.tirer_et_choisir_cartes(jeu, robot) for robot in actifs}
 
     def preparer_tour(self, jeu):
         """
@@ -223,21 +229,3 @@ class ControleurRobot:
         Pré-requis : les objets doivent être valides
         """
         return True
-
-    def combinaison_oracle(self, jeu, robot):
-        """
-        Role : calcule la combinaison d’actions optimale.
-        Entrees : jeu (Jeu), robot (Robot)
-        Sorties : liste d’actions
-        Pré-requis : le robot doit être dans le jeu
-        """
-        return combinaison(jeu, robot)
-
-    def prochaine_action_oracle(self, jeu, robot):
-        """
-        Role : retourne la prochaine action optimale.
-        Entrees : jeu (Jeu), robot (Robot)
-        Sorties : action ou aucune
-        Pré-requis : le robot doit être dans le jeu
-        """
-        return prochaine_action(jeu, robot)

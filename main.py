@@ -1,14 +1,16 @@
-from __future__ import annotations
-
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
-Contenu : Lance la partie et orchestre la boucle graphique pygame.
+Date de dernière modification : 18/11/2026
+Contenu : Lance une partie graphique (pygame) où les robots sont joués par le perceptron chargé depuis un modèle.
+
+L'entraînement et les tests se font à part, sans affichage :
+    python3 scripts/tests_apprentissage.py
 """
 
-"""Lancement de RoboRally avec les robots contrôlés par une IA."""
+from __future__ import annotations
 
 import argparse
+import sys
 
 try:
     import pygame
@@ -19,23 +21,17 @@ from entites.direction import Direction
 from entites.drapeau import Drapeau
 from entites.robot import Robot
 from regles.jeu import Jeu
-from affichage.dessin import (
-    TAILLE_PLATEAU,
-    afficher_tir,
-    dessiner,
-    creer_images,
-)
-from regles.generation import creer_plateau
+from regles.generation import TAILLE_PLATEAU, creer_plateau
 from ia import ControleurRobot
-from ia.entrainement import EntraineurPerceptron
-from ia.perceptron import Perceptron, charger_perceptron, erreur_quadratique_moyenne
-from ia.reseau_neurones import ReseauNeurones
+from ia.perceptron import charger_perceptron
+
+CHEMIN_MODELE = "modeles/modele_perceptron.json"
 
 
 def creer_jeu(graine=None):
     """
     Role : assemble tous les objets nécessaires au lancement du jeu.
-    Entrees : aucun.
+    Entrees : graine (int ou None) : graine du tirage des cartes.
     Sorties : partie et murs du plateau (`tuple[Jeu, dict]`).
     Pré-requis : les constantes et classes importées doivent être disponibles.
     """
@@ -56,23 +52,27 @@ def creer_jeu(graine=None):
     return jeu, murs
 
 
-def creer_partie_evaluation():
+def charger_ia(chemin_modele):
     """
-    Role : construit une partie d'évaluation avec une graine dédiée.
-    Entrees : aucune
-    Sorties : tuple : jeu et murs
-    Pré-requis : le plateau est disponible
+    Role : crée le contrôleur à partir du modèle entraîné.
+    Entrees : chemin_modele (str) : fichier JSON du perceptron.
+    Sorties : ControleurRobot
+    Pré-requis : le modèle a été produit par scripts/tests_apprentissage.py
     """
-    creer_partie_evaluation.compteur += 1
-    return creer_jeu(1_000_000 + creer_partie_evaluation.compteur)
-
-
-creer_partie_evaluation.compteur = 0
+    try:
+        return ControleurRobot(charger_perceptron(chemin_modele))
+    except FileNotFoundError:
+        sys.exit(
+            f"Modèle introuvable : {chemin_modele}\n"
+            "Entraînez d'abord le perceptron : python3 scripts/tests_apprentissage.py"
+        )
+    except ValueError as erreur:
+        sys.exit(f"Modèle incompatible ({erreur}). Relancez : python3 scripts/tests_apprentissage.py")
 
 
 def jouer_un_cycle_ia(jeu, ia):
     """
-    Role : prépare un tour si nécessaire, entraîne l'IA puis joue la carte courante.
+    Role : prépare un tour si nécessaire puis joue la carte courante.
     Entrees : `jeu` (`Jeu`), `ia` (`ControleurRobot`).
     Sorties : rien (`None`).
     Pré-requis : `jeu` doit être un objet `Jeu` et `ia` un objet `ControleurRobot`.
@@ -83,28 +83,35 @@ def jouer_un_cycle_ia(jeu, ia):
     if actuelle is None:
         return
     robot, carte = actuelle
-    jouer = ia.doit_jouer_carte(jeu, robot, carte)
-    jeu.jouer_carte_actuelle(jouer)
+    jeu.jouer_carte_actuelle(ia.doit_jouer_carte(jeu, robot, carte))
 
 
-def main(chemin_modele="modeles/modele_perceptron.json") -> None:
+def main(chemin_modele=CHEMIN_MODELE) -> None:
     """
-    Role : initialise pygame, affiche le plateau et fait jouer l'IA.
-    Entrees : chemin_modele (`str`) : fichier JSON du modèle à visualiser.
+    Role : initialise pygame, affiche le plateau et fait jouer le perceptron.
+    Entrees : chemin_modele (`str`) : fichier JSON du modèle à charger.
     Sorties : rien (`None`).
     Pré-requis : pygame doit être installé et les images du projet accessibles.
     """
+    if pygame is None:
+        sys.exit("pygame n'est pas installé : pip install pygame")
+    from affichage.dessin import afficher_tir, creer_images, dessiner
+
+    ia = charger_ia(chemin_modele)
     pygame.init()
     fenetre = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     pygame.display.set_caption("RoboRally - Plateau")
     jeu, murs = creer_jeu()
     images = creer_images()
-    ia = ControleurRobot(charger_perceptron(chemin_modele))
     jeu.controleur = ia
     horloge = pygame.time.Clock()
-    jeu.animation_callback = lambda: afficher_animation(
-        fenetre, jeu, murs, images, horloge
-    )
+
+    def afficher_animation():
+        dessiner(fenetre, jeu, murs, images)
+        pygame.display.flip()
+        horloge.tick(12)
+
+    jeu.animation_callback = afficher_animation
     jeu.tir_callback = lambda tireur, cible: afficher_tir(
         fenetre, jeu, murs, images, horloge, tireur, cible
     )
@@ -120,10 +127,7 @@ def main(chemin_modele="modeles/modele_perceptron.json") -> None:
                 en_cours = False
 
         temps_depuis_cycle += horloge.get_time()
-        if (
-            temps_depuis_cycle >= intervalle_ia
-            and jeu.equipe_gagnante is None
-        ):
+        if temps_depuis_cycle >= intervalle_ia and jeu.equipe_gagnante is None:
             jouer_un_cycle_ia(jeu, ia)
             temps_depuis_cycle = 0
 
@@ -133,117 +137,19 @@ def main(chemin_modele="modeles/modele_perceptron.json") -> None:
     pygame.quit()
 
 
-def afficher_animation(fenetre, jeu, murs, images, horloge):
-    """
-    Role : redessine le plateau puis ralentit brièvement l'affichage.
-    Entrees : `fenetre` (`pygame.Surface`), `jeu` (`Jeu`), `murs` (`dict`), `images` (`dict`), `horloge` (`pygame.time.Clock`).
-    Sorties : rien (`None`).
-    Pré-requis : pygame doit être initialisé et les objets de rendu valides.
-    """
-    dessiner(fenetre, jeu, murs, images)
-    pygame.display.flip()
-    horloge.tick(12)
-
-
-def lancer_entrainement(
-    nombre_parties, chemin_modele, nombre_max_tours=1000,
-    nombre_parties_evaluation=400, utiliser_reseau=False,
-):
-    """
-    Role : charge un modèle existant s'il est présent, joue plusieurs parties sans pygame et sauvegarde les nouveaux paramètres.
-    Entrees : `nombre_parties` (`int`), `chemin_modele` (`str`), `nombre_max_tours` (`int`), `utiliser_reseau` (`bool`).
-    Sorties : statistiques des parties (`list[dict]`).
-    Pré-requis : `nombre_parties` et `nombre_max_tours` doivent être positifs.
-    """
-    try:
-        perceptron = charger_perceptron(chemin_modele)
-        if utiliser_reseau and not isinstance(perceptron, ReseauNeurones):
-            raise ValueError("Le fichier contient un perceptron.")
-        controleur = ControleurRobot(perceptron)
-    except (FileNotFoundError, ValueError, KeyError):
-        controleur = ControleurRobot(reseau=utiliser_reseau)
-    entraineur = EntraineurPerceptron(
-        creer_jeu,
-        controleur,
-        nombre_max_tours,
-        creer_jeu_evaluation=creer_partie_evaluation,
-    )
-    resultats = entraineur.entrainer_et_sauvegarder(
-        nombre_parties, chemin_modele, nombre_parties_evaluation
-    )
-    print(f"{nombre_parties} partie(s) d'entraînement terminée(s).")
-    print(f"Modèle sauvegardé dans : {chemin_modele}")
-    moyenne = sum(resultat["recompense"] for resultat in resultats) / len(resultats)
-    parties_terminees = sum(
-        resultat["equipe_gagnante"] is not None for resultat in resultats
-    )
-    print(
-        "Erreur quadratique moyenne : "
-        f"{erreur_quadratique_moyenne(controleur.perceptron):.4f}"
-    )
-    print(
-        "Taux de parties terminées : "
-        f"{parties_terminees / len(resultats):.2%}"
-    )
-    print(f"Récompense moyenne : {moyenne:.2f}")
-    statistiques = controleur.perceptron.statistiques
-    print(
-        f"Évaluation ({nombre_parties_evaluation} parties) : "
-        f"{statistiques.get('evaluation_taux_termination', 0):.2%} de parties terminées, "
-        f"{statistiques.get('evaluation_accord_oracle', 0):.2%} d'accord oracle"
-    )
-    return resultats
-
-
 def analyser_arguments():
     """
-    Role : permet de choisir entre le jeu graphique et l'entraînement.
+    Role : lit le chemin du modèle à charger.
     Entrees : aucun.
     Sorties : arguments analysés (`argparse.Namespace`).
     Pré-requis : aucun.
     """
-    analyseur = argparse.ArgumentParser(description="RoboRally")
+    analyseur = argparse.ArgumentParser(description="RoboRally joué par le perceptron")
     analyseur.add_argument(
-        "--entrainer",
-        type=int,
-        metavar="PARTIES",
-        help="entraîne l'IA sur le nombre de parties indiqué",
-    )
-    analyseur.add_argument(
-        "--modele",
-        default="modeles/modele_perceptron.json",
-        help="fichier JSON utilisé pour charger et sauvegarder les poids",
-    )
-    analyseur.add_argument(
-        "--tours-max",
-        type=int,
-        default=1000,
-        help="nombre maximal de cartes jouées par partie",
-    )
-    analyseur.add_argument(
-        "--evaluation",
-        type=int,
-        default=400,
-        metavar="PARTIES",
-        help="nombre de parties d'évaluation (minimum 400)",
-    )
-    analyseur.add_argument(
-        "--reseau",
-        action="store_true",
-        help="utilise le réseau de neurones au lieu du perceptron",
+        "--modele", default=CHEMIN_MODELE, help="fichier JSON du perceptron entraîné"
     )
     return analyseur.parse_args()
 
 
 if __name__ == "__main__":
-    arguments = analyser_arguments()
-    if arguments.entrainer is not None:
-        lancer_entrainement(
-            arguments.entrainer,
-            arguments.modele,
-            arguments.tours_max,
-            arguments.evaluation,
-            arguments.reseau,
-        )
-    else:
-        main(arguments.modele)
+    main(analyser_arguments().modele)

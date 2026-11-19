@@ -91,10 +91,14 @@ def dessiner(
     jeu: Jeu,
     murs,
     images,
+    panneau=True,
+    victoire=True,
 ):
     """
     Role : rend les cases, murs, drapeaux, robots, panneau et victoire.
-    Entrees : `fenetre` (`pygame.Surface`), `jeu` (`Jeu`), `murs` (`dict`), `images` (`dict[str, pygame.Surface]`).
+    Entrees : `fenetre` (`pygame.Surface`), `jeu` (`Jeu`), `murs` (`dict`), `images` (`dict[str, pygame.Surface]`),
+              `panneau` (`bool`) : faux pour laisser la place à un autre panneau (mode humain),
+              `victoire` (`bool`) : faux pour dessiner soi-même l'écran de victoire.
     Sorties : rien (`None`).
     Pré-requis : pygame doit être initialisé et `jeu` doit fournir ses éléments.
     """
@@ -128,8 +132,9 @@ def dessiner(
     for robot in jeu.robots:
         if not robot.est_detruit:
             _dessiner_robot(fenetre, origine[0] + robot.x * TAILLE_CASE, origine[1] + robot.y * TAILLE_CASE, robot)
-    _dessiner_panneau(fenetre, jeu)
-    if jeu.equipe_gagnante is not None:
+    if panneau:
+        _dessiner_panneau(fenetre, jeu)
+    if victoire and jeu.equipe_gagnante is not None:
         _dessiner_victoire(fenetre, jeu.equipe_gagnante)
 
 

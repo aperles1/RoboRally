@@ -6,7 +6,7 @@ Contenu : Construit le plateau fixe du jeu.
 
 from entites.case import Case
 from entites.direction import Direction
-from entites.type_case import TypeCase, est_tapis
+from entites.type_case import TypeCase
 
 
 TAILLE_PLATEAU = 12

@@ -1,0 +1,7 @@
+﻿niveau,ordre,description,taille,departs,murs,trous,tapis,actions_minimum_moyennes
+1_objectif_seul,1,Plateau vide : aller jusqu'à l'objectif,7,8,0,0,0,5.75
+2_mur,2,Un mur entre le robot et l'objectif : il faut le contourner,7,8,3,0,0,10.25
+3_tapis,3,Un tapis roulant qui emmène plus vite vers l'objectif,7,8,0,0,4,5.38
+4_trous,4,Une rangée de trous entre le robot et l'objectif,7,8,0,4,0,9.75
+5_tapis_piege,5,Un tapis qui pousse dans un trou au milieu du chemin,7,8,0,2,1,9.62
+6_complet,6,"Mur, tapis et trous réunis",7,8,3,3,4,7.25

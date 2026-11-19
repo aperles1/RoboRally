@@ -4,7 +4,7 @@ Date de dernière modification : 10/11/2026
 Contenu : Fonctions de déplacement et de tapis du jeu.
 """
 
-from entites.direction import Direction, tourner_gauche
+from entites.direction import tourner_gauche
 
 
 def avancer(jeu, robot, direction, tapis_visites):

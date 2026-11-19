@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
+Date de dernière modification : 18/11/2026
 Contenu : Expose les composants de l'intelligence artificielle par perceptron.
 """
 
