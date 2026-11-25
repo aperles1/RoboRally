@@ -4,7 +4,7 @@ Date de dernière modification : 18/11/2026
 Contenu : Lance une partie graphique (pygame) où les robots sont joués par le perceptron chargé depuis un modèle.
 
 L'entraînement et les tests se font à part, sans affichage :
-    python3 scripts/tests_apprentissage.py
+    python3 scripts/apprentissage.py
 """
 
 from __future__ import annotations
@@ -57,17 +57,17 @@ def charger_ia(chemin_modele):
     Role : crée le contrôleur à partir du modèle entraîné.
     Entrees : chemin_modele (str) : fichier JSON du perceptron.
     Sorties : ControleurRobot
-    Pré-requis : le modèle a été produit par scripts/tests_apprentissage.py
+    Pré-requis : le modèle a été produit par scripts/apprentissage.py
     """
     try:
         return ControleurRobot(charger_perceptron(chemin_modele))
     except FileNotFoundError:
         sys.exit(
             f"Modèle introuvable : {chemin_modele}\n"
-            "Entraînez d'abord le perceptron : python3 scripts/tests_apprentissage.py"
+            "Entraînez d'abord le perceptron : python3 scripts/apprentissage.py"
         )
     except ValueError as erreur:
-        sys.exit(f"Modèle incompatible ({erreur}). Relancez : python3 scripts/tests_apprentissage.py")
+        sys.exit(f"Modèle incompatible ({erreur}). Relancez : python3 scripts/apprentissage.py")
 
 
 def jouer_un_cycle_ia(jeu, ia):

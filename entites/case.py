@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Modélise les cases, leurs terrains et leurs murs.
 """
 
@@ -59,15 +59,6 @@ class Case:
             TypeCase.TAPIS_OUEST: Direction.OUEST,
         }
         return directions.get(self.type_case)
-
-    def est_trou(self):
-        """
-        Role : teste si la case est un trou.
-        Entrees : aucune
-        Sorties : bool : vrai si la case est un trou
-        Pré-requis : aucun
-        """
-        return self.type_case == TypeCase.TROU
 
     def est_tapis(self):
         """

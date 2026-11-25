@@ -1,11 +1,11 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 19/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Interface pygame pour jouer une partie en choisissant les cartes de tous les robots.
 
 Même plateau et même affichage que main.py, mais c'est vous qui jouez : à chaque tour,
 chaque robot reçoit 5 cartes et vous cliquez sur les 3 à garder. Chaque tour est
-enregistré dans parties_humaines/ (même format que la page « Jouer » du dashboard).
+enregistré dans parties_humaines/.
 Ensuite, python3 scripts/evaluer_humain.py compare le perceptron à vos choix.
 
 Commandes : clic sur une carte = la garder / la rendre ; Entrée ou bouton = jouer le tour ;

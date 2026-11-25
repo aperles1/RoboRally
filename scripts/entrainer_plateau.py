@@ -128,7 +128,7 @@ def main():
             controleur = ControleurRobot(charger_perceptron(arguments.modele))
         except FileNotFoundError:
             sys.exit(f"Modèle introuvable : {arguments.modele} (utilisez --depart zeros "
-                     "ou lancez d'abord scripts/tests_apprentissage.py)")
+                     "ou lancez d'abord scripts/apprentissage.py)")
     else:
         controleur = ControleurRobot()
     entraineur = EntraineurPerceptron(controleur)

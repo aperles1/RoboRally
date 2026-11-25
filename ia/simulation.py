@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 18/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Simule les actions comme le moteur de jeu et calcule les plus courts chemins (distance en actions).
 """
 
@@ -15,140 +15,6 @@ ACTIONS = (
     ActionCarte.TOURNER_DROITE,
     ActionCarte.TOURNER_GAUCHE,
 )
-
-
-class Oracle:
-    def __init__(self):
-        """
-        Role : initialise le cache de l’oracle.
-        Entrees : aucune
-        Sorties : aucune
-        Pré-requis : aucun
-        """
-        self.memoire = {}
-        self.calculs = 0
-        self.reutilisations = 0
-
-    def combinaison(self, jeu, robot, maximum=40):
-        """
-        Role : calcule une combinaison d’actions vers l’objectif.
-        Entrees : jeu (Jeu), robot (Robot), maximum (int)
-        Sorties : liste d’actions
-        Pré-requis : le robot doit appartenir au jeu
-        """
-        cible = objectif(jeu, robot)
-        if cible is None:
-            return []
-
-        cle = (
-            _signature_carte(jeu),
-            robot.couleur,
-            robot.x,
-            robot.y,
-            robot.orientation,
-            cible,
-            maximum,
-        )
-        if cle in self.memoire:
-            self.reutilisations += 1
-            return list(self.memoire[cle])
-
-        self.calculs += 1
-        chemin = _chercher_combinaison(jeu, robot, cible, maximum)
-        self.memoire[cle] = tuple(chemin)
-        return list(chemin)
-
-    def vider(self):
-        """
-        Role : vide le cache et réinitialise les statistiques.
-        Entrees : aucune
-        Sorties : aucune
-        Pré-requis : aucun
-        """
-        self.memoire.clear()
-        self.calculs = 0
-        self.reutilisations = 0
-
-    def statistiques(self):
-        """
-        Role : retourne les statistiques du cache.
-        Entrees : aucune
-        Sorties : dictionnaire de statistiques
-        Pré-requis : aucun
-        """
-        return {
-            "chemins_calcules": self.calculs,
-            "chemins_reutilises": self.reutilisations,
-            "chemins_memorises": len(self.memoire),
-        }
-
-
-ORACLE = Oracle()
-
-
-def objectif(jeu, robot):
-    """
-    Role : détermine le drapeau adverse le plus proche.
-    Entrees : jeu (Jeu), robot (Robot)
-    Sorties : position ou aucune
-    Pré-requis : le jeu doit fournir ses drapeaux
-    """
-    drapeaux_adverses = [
-        (x, y)
-        for drapeau, x, y in jeu.drapeaux
-        if drapeau.couleur_origine != robot.couleur
-        and drapeau.equipe_capture != robot.couleur
-    ]
-    if not drapeaux_adverses:
-        return None
-    return min(drapeaux_adverses, key=lambda position: distance(robot, position))
-
-
-def combinaison(jeu, robot, maximum=40):
-    """
-    Role : calcule une combinaison d’actions vers l’objectif.
-    Entrees : jeu (Jeu), robot (Robot), maximum (int)
-    Sorties : liste d’actions
-    Pré-requis : le robot doit appartenir au jeu
-    """
-    cible = objectif(jeu, robot)
-    if cible is None:
-        return []
-    return ORACLE.combinaison(jeu, robot, maximum)
-
-
-def _chercher_combinaison(jeu, robot, cible, maximum):
-    """
-    Role : recherche une combinaison d’actions.
-    Entrees : jeu (Jeu), robot (Robot), cible (position), maximum (int)
-    Sorties : liste d’actions
-    Pré-requis : la cible doit être une position du plateau
-    """
-    resultat = _chercher_bfs(
-        jeu, (robot.x, robot.y, robot.orientation), cible, maximum, True
-    )
-    return resultat or []
-
-
-def prochaine_action(jeu, robot):
-    """
-    Role : retourne la première action vers l’objectif.
-    Entrees : jeu (Jeu), robot (Robot)
-    Sorties : action ou aucune
-    Pré-requis : le robot doit appartenir au jeu
-    """
-    actions = combinaison(jeu, robot)
-    return actions[0] if actions else None
-
-
-def distance(robot, position):
-    """
-    Role : calcule la distance de Manhattan.
-    Entrees : robot (Robot), position (tuple)
-    Sorties : entier
-    Pré-requis : la position doit contenir deux coordonnées
-    """
-    return abs(robot.x - position[0]) + abs(robot.y - position[1])
 
 
 def distance_actions(jeu, robot, cible, position=None, orientation=None):
@@ -169,16 +35,16 @@ def distance_actions(jeu, robot, cible, position=None, orientation=None):
     cle = (jeu.signature_plateau, depart[0], depart[1], depart[2], cible)
     if cle in jeu.distance_actions_cache:
         return jeu.distance_actions_cache[cle]
-    resultat = _chercher_bfs(jeu, depart, cible, 1000, False)
+    resultat = _chercher_bfs(jeu, depart, cible, 1000)
     distance = len(resultat) if resultat is not None else float("inf")
     jeu.distance_actions_cache[cle] = distance
     return distance
 
 
-def _chercher_bfs(jeu, depart, cible, maximum, retourner_actions):
+def _chercher_bfs(jeu, depart, cible, maximum):
     """
     Role : cherche un chemin minimal dans les etats du robot.
-    Entrees : jeu (Jeu) : partie ; depart (tuple) : etat initial ; cible (tuple) : position cible ; maximum (int) : profondeur maximale ; retourner_actions (bool) : format de sortie
+    Entrees : jeu (Jeu) : partie ; depart (tuple) : etat initial ; cible (tuple) : position cible ; maximum (int) : profondeur maximale
     Sorties : list ou None : chemin trouve
     Pré-requis : depart contient x, y et orientation
     """

@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Fonctions de tir et de visibilité du jeu.
 """
 

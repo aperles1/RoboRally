@@ -1,10 +1,7 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Contient les règles, les déplacements et les combats de RoboRally.
-"""
-
-"""Règles centrales de RoboRally.
 
 Ce module ne connaît pas pygame : il peut donc être testé sans dépendre de
 l'interface graphique.
@@ -15,9 +12,9 @@ import random
 from entites.carte import tirer_main
 from entites.direction import Direction, ActionCarte
 from entites.robot import Robot
-from entites.type_case import TypeCase, est_tapis
+from entites.type_case import TypeCase
 from regles.deplacements import avancer, faire_avancer_les_tapis
-from regles.tir import tirer
+from regles.tir import faire_tirer_ennemis_sur, tirer
 
 
 class Jeu:
@@ -47,7 +44,6 @@ class Jeu:
         self.cartes_du_tour = []
         self._fins_de_manche = []
         self.drapeaux = []
-        self.numero_tour = 0
         self.equipe_gagnante = None
         self.animation_callback = None
         self.tir_callback = None
@@ -62,7 +58,6 @@ class Jeu:
         Sorties : rien (`None`).
         Pré-requis : les robots doivent posséder l'attribut `est_detruit`.
         """
-        self.numero_tour += 1
         # Chaque robot reçoit cinq cartes possibles, puis n'en conserve que trois.
         self.mains = cartes_par_robot or {
             id(robot): self.aleatoire.sample(
@@ -82,7 +77,6 @@ class Jeu:
         Sorties : rien (`None`).
         Pré-requis : les clés du dictionnaire doivent être des identifiants de robots.
         """
-        self.numero_tour += 1
         self.mains = {
             id(robot): list(cartes_par_robot.get(id(robot), []))
             for robot in self.robots
@@ -135,39 +129,6 @@ class Jeu:
         Pré-requis : aucun.
         """
         return self.cartes_du_tour[0] if self.cartes_du_tour else None
-
-    def deplacement_mene_au_trou(self, robot: Robot, direction: Direction) -> bool:
-        """
-        Role : suit la case cible et les tapis successifs jusqu'à un arrêt.
-        Entrees : `robot` (`Robot`), `direction` (`Direction`).
-        Sorties : déplacement dangereux ou non (`bool`).
-        Pré-requis : `robot` doit être présent sur le plateau.
-        """
-        if not self._passage_possible(robot.x, robot.y, direction):
-            return False
-        if not self._dans_plateau(
-            robot.x + direction.value[0], robot.y + direction.value[1]
-        ):
-            return False
-
-        x = robot.x + direction.value[0]
-        y = robot.y + direction.value[1]
-        visites = set()
-        while (x, y) not in visites:
-            if not self._dans_plateau(x, y):
-                return False
-            visites.add((x, y))
-            case = self.cases[y][x]
-            if case.type_case == TypeCase.TROU:
-                return True
-            if not est_tapis(case.type_case):
-                return False
-            tapis_direction = case.direction_tapis()
-            x += tapis_direction.value[0]
-            y += tapis_direction.value[1]
-            if not self._dans_plateau(x, y):
-                return False
-        return False
 
     def dans_plateau(self, x, y):
         """
@@ -237,67 +198,6 @@ class Jeu:
                 self.equipe_gagnante = equipe
                 return
 
-    def _avancer(
-        self, robot, direction, tapis_visites
-    ):
-        """
-        Role : vérifie le passage, pousse un robot si nécessaire, puis avance.
-        Entrees : `robot` (`Robot`), `direction` (`Direction`), `tapis_visites` (`set[tuple[int, int]]`).
-        Sorties : déplacement effectué (`bool`).
-        Pré-requis : `robot` doit appartenir à la partie.
-        """
-        if robot.est_detruit or not self._passage_possible(robot.x, robot.y, direction):
-            return False
-        cible = self._robot_a(robot.x + direction.value[0], robot.y + direction.value[1])
-        if cible is not None and not self._pousser(cible, direction, set()):
-            return False
-        if self._robot_a(robot.x + direction.value[0], robot.y + direction.value[1]) is not None:
-            return False
-        self._deplacer(robot, direction)
-        self._effet_case(robot, tapis_visites)
-        return True
-
-    def _pousser(self, robot, direction, visites):
-        """
-        Role : libère la case suivante avant de déplacer le robot courant.
-        Entrees : `robot` (`Robot`), `direction` (`Direction`), `visites` (`set[int]`).
-        Sorties : poussée effectuée (`bool`).
-        Pré-requis : `robot` doit être actif et `direction` valide.
-        """
-        if id(robot) in visites or not self._passage_possible(robot.x, robot.y, direction):
-            return False
-        visites.add(id(robot))
-        cible = self._robot_a(robot.x + direction.value[0], robot.y + direction.value[1])
-        if cible is not None and not self._pousser(cible, direction, visites):
-            return False
-        if self._robot_a(robot.x + direction.value[0], robot.y + direction.value[1]) is not None:
-            return False
-        self._deplacer(robot, direction)
-        self._effet_case(robot, set())
-        return True
-
-    def _deplacer(self, robot: Robot, direction: Direction) -> bool:
-        """
-        Role : met à jour les coordonnées, l'historique et l'animation.
-        Entrees : `robot` (`Robot`), `direction` (`Direction`).
-        Sorties : déplacement effectué (`bool`).
-        Pré-requis : la nouvelle position doit être libre.
-        """
-        nouvelle = (
-            robot.x + direction.value[0],
-            robot.y + direction.value[1],
-        )
-        occupant = self._robot_a(*nouvelle)
-        if occupant is not None and occupant is not robot:
-            return False
-        robot.deplacer(direction)
-        robot.positions_recentes.append((robot.x, robot.y))
-        del robot.positions_recentes[:-6]
-        if self.animation_callback is not None:
-            self.animation_callback()
-        self._faire_tirer_ennemis_sur(robot)
-        return True
-
     def _effet_case(self, robot, tapis_visites):
         """
         Role : gère les trous, bonus, réparations, drapeaux, tapis et changements d'orientation des tapis rotateurs.
@@ -317,32 +217,14 @@ class Jeu:
             case.type_case = TypeCase.VIDE
         self._capturer_drapeau(robot)
 
-    def _faire_avancer_les_tapis(self):
+    def _faire_tirer_ennemis_sur(self, cible):
         """
-        Role : aucun
-        Entrees : aucune
-        Sorties : aucune
-        Pré-requis : aucun
+        Role : fait tirer chaque ennemi actif dont la cible est le premier robot visible dans son orientation.
+        Entrees : `cible` (`Robot`).
+        Sorties : rien (`None`).
+        Pré-requis : `cible` doit être un robot actif présent sur le plateau.
         """
-        robots_sur_tapis = [
-            (
-                robot,
-                (robot.x, robot.y),
-                self.cases[robot.y][robot.x].direction_tapis(),
-                self.cases[robot.y][robot.x].rotation,
-            )
-            for robot in self.robots
-            if not robot.est_detruit
-            and est_tapis(self.cases[robot.y][robot.x].type_case)
-        ]
-        for robot, position, direction, rotation in robots_sur_tapis:
-            if robot.est_detruit or (robot.x, robot.y) != position:
-                continue
-            if rotation is not None:
-                robot.orientation = self._orientation_apres_rotation(
-                    robot.orientation
-                )
-            self._avancer(robot, direction, set())
+        faire_tirer_ennemis_sur(self, cible)
 
     def _orientation_apres_rotation(self, orientation):
         """
@@ -365,66 +247,6 @@ class Jeu:
             if (robot.x, robot.y) == (x, y):
                 drapeau.couleur = robot.couleur
                 drapeau.equipe_capture = robot.couleur
-
-    def _tirer(self, robot):
-        """
-        Role : suit la ligne de tir selon l'orientation du robot jusqu'à un mur, un bord ou un robot.
-        Entrees : `robot` (`Robot`).
-        Sorties : cible touchée (`Robot`) ou `None`.
-        Pré-requis : `robot` doit être actif et orienté correctement.
-        """
-        x, y = robot.x, robot.y
-        while self._dans_plateau(x + robot.orientation.value[0], y + robot.orientation.value[1]):
-            if not self._passage_possible(x, y, robot.orientation):
-                return None
-            x += robot.orientation.value[0]
-            y += robot.orientation.value[1]
-            cible = self._robot_a(x, y)
-            if cible is not None:
-                if cible.couleur != robot.couleur:
-                    if self.tir_callback is not None:
-                        self.tir_callback(robot, cible)
-                    cible.recoit_degats(1 + robot.bonus_degats)
-                    robot.bonus_degats = 0
-                    return cible
-                return None
-        return None
-
-    def _faire_tirer_ennemis_sur(self, cible):
-        """
-        Role : fait tirer chaque ennemi actif dont la cible est le premier robot visible dans son orientation.
-        Entrees : `cible` (`Robot`).
-        Sorties : rien (`None`).
-        Pré-requis : `cible` doit être un robot actif présent sur le plateau.
-        """
-        for tireur in self.robots:
-            if tireur is cible or tireur.est_detruit:
-                continue
-            if tireur.couleur == cible.couleur:
-                continue
-            if self._premier_robot_visible(tireur) is cible:
-                self._tirer(tireur)
-
-    def _premier_robot_visible(self, tireur):
-        """
-        Role : avance dans la ligne de tir jusqu'à un mur, un bord ou le premier robot rencontré.
-        Entrees : `tireur` (`Robot`).
-        Sorties : premier robot visible (`Robot`) ou `None`.
-        Pré-requis : `tireur` doit avoir une orientation valide.
-        """
-        x, y = tireur.x, tireur.y
-        while self._dans_plateau(
-            x + tireur.orientation.value[0],
-            y + tireur.orientation.value[1],
-        ):
-            if not self._passage_possible(x, y, tireur.orientation):
-                return None
-            x += tireur.orientation.value[0]
-            y += tireur.orientation.value[1]
-            robot = self._robot_a(x, y)
-            if robot is not None:
-                return robot
-        return None
 
     def _passage_possible(self, x: int, y: int, direction: Direction) -> bool:
         """

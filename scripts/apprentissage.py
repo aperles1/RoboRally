@@ -1,7 +1,7 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 18/11/2026
-Contenu : Tests d'apprentissage du perceptron sur les niveaux progressifs (sans affichage) et export des données du dashboard Tableau.
+Date de dernière modification : 25/11/2026
+Contenu : Apprentissage du perceptron sur les niveaux progressifs (sans affichage) et export des données du dashboard.
 
 Déroulement :
 1. évaluation du perceptron vierge (poids nuls) sur tous les niveaux ;
@@ -11,8 +11,8 @@ après chaque époque, le perceptron est évalué (sans apprendre) sur TOUS les 
 À la fin : sauvegarde du modèle (utilisé par main.py) et des fichiers CSV.
 
 Lancement depuis la racine du projet :
-    python3 scripts/tests_apprentissage.py
-    python3 scripts/tests_apprentissage.py --epoques-par-niveau 10 --epoques-revision 12
+    python3 scripts/apprentissage.py
+    python3 scripts/apprentissage.py --epoques-par-niveau 10 --epoques-revision 12
 """
 
 import argparse
@@ -26,8 +26,6 @@ RACINE = Path(__file__).resolve().parent.parent
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
-from entites.direction import Direction  # noqa: E402
-from entites.type_case import TypeCase, est_tapis  # noqa: E402
 from ia.caracteristiques import NOMS_CARACTERISTIQUES  # noqa: E402
 from ia.entrainement import (  # noqa: E402
     EntraineurPerceptron, strategie_gloutonne, strategie_optimale,
@@ -63,8 +61,7 @@ class Experience:
         self.epoques_revision = epoques_revision
         self.entraineur = EntraineurPerceptron()
         self.tables = {nom: [] for nom in (
-            "niveaux", "plateaux", "epoques", "evaluations", "episodes_entrainement",
-            "poids", "precision_cases", "trajectoires", "comparaison",
+            "niveaux", "epoques", "evaluations", "poids", "precision_cases", "trajectoires", "comparaison",
         )}
         self.epoque = 0
         self._poids_precedents = None
@@ -73,7 +70,7 @@ class Experience:
 
     def decrire_niveaux(self):
         """
-        Role : remplit niveaux.csv et plateaux.csv (une ligne par case, pour dessiner les plateaux).
+        Role : remplit niveaux.csv (une ligne par niveau).
         Entrees : aucune
         Sorties : aucune
         Pré-requis : aucun
@@ -89,26 +86,6 @@ class Experience:
                 "murs": len(niveau.murs), "trous": len(niveau.trous), "tapis": len(niveau.tapis),
                 "actions_minimum_moyennes": round(sum(minima) / len(minima), 2),
             })
-            cases, _ = niveau.creer_plateau()
-            departs = {(d[0], d[1]) for d in niveau.departs}
-            for y, ligne in enumerate(cases):
-                for x, case in enumerate(ligne):
-                    if case.type_case == TypeCase.TROU:
-                        type_case, direction = "trou", ""
-                    elif est_tapis(case.type_case):
-                        type_case, direction = "tapis", case.direction_tapis().name
-                    else:
-                        type_case, direction = "vide", ""
-                    self.tables["plateaux"].append({
-                        "niveau": niveau.nom, "x": x, "y": y,
-                        "type_case": type_case, "direction_tapis": direction,
-                        "mur_nord": int(case.a_un_mur(Direction.NORD)),
-                        "mur_est": int(case.a_un_mur(Direction.EST)),
-                        "mur_sud": int(case.a_un_mur(Direction.SUD)),
-                        "mur_ouest": int(case.a_un_mur(Direction.OUEST)),
-                        "objectif": int((x, y) == niveau.objectif),
-                        "depart": int((x, y) in departs),
-                    })
 
     # ----- évaluation après chaque époque -----
 
@@ -183,22 +160,13 @@ class Experience:
         coups = erreurs = reussites = episodes = silencieux = 0
         stats = self.entraineur.perceptron.statistiques
         for niveau in niveaux:
-            for index, (depart, resultat) in enumerate(
-                zip(niveau.departs, self.entraineur.entrainer_epoque(niveau)), start=1
-            ):
+            for resultat in self.entraineur.entrainer_epoque(niveau):
                 coups += resultat["actions_jouees"]
                 erreurs += resultat["erreurs"]
                 reussites += resultat["reussite"]
                 episodes += 1
                 # Échec silencieux : raté sans aucune correction, donc sans rien apprendre.
-                silence = int(not resultat["reussite"] and resultat["erreurs"] == 0)
-                silencieux += silence
-                self.tables["episodes_entrainement"].append({
-                    "epoque": self.epoque, "phase": phase, "niveau_entraine": niveau_entraine,
-                    "niveau": niveau.nom, "depart_id": index, "depart": nom_depart(depart),
-                    **resultat, "echec_silencieux": silence,
-                    "exemples_cumules": stats["exemples"], "erreurs_cumulees": stats["erreurs"],
-                })
+                silencieux += int(not resultat["reussite"] and resultat["erreurs"] == 0)
         resume = self.evaluer_tout(phase, niveau_entraine, ordre_entraine)
         self.tables["epoques"].append({
             "epoque": self.epoque, "phase": phase, "niveau_entraine": niveau_entraine,
@@ -288,7 +256,7 @@ def analyser_arguments():
     Sorties : argparse.Namespace
     Pré-requis : aucun
     """
-    analyseur = argparse.ArgumentParser(description="Tests d'apprentissage du perceptron")
+    analyseur = argparse.ArgumentParser(description="Apprentissage du perceptron sur les niveaux de test")
     analyseur.add_argument("--epoques-par-niveau", type=int, default=8)
     analyseur.add_argument("--epoques-revision", type=int, default=8)
     analyseur.add_argument("--dossier", default=str(DOSSIER_DONNEES), help="dossier des CSV")

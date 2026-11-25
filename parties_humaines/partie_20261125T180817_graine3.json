@@ -1,0 +1,1942 @@
+{
+ "version": 1,
+ "graine": 3,
+ "debut": "2026-11-25T18:08:17",
+ "tours": [
+  {
+   "tour": 1,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 56
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 100
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 54
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 81
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 50
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 78
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 75
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 4
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 44
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 30
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 74
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 28
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 84
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 37
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 92
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 45
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 9
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 12
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 38
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 20
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 2,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 79
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 78
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 49
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 76
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 98
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 69
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 1
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 14
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 40
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 5
+      }
+     ],
+     "choix": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 79
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 41
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 6
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 34
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 20
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 77
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 72
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 67
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 50
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 59
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 3,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 44
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 56
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 34
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 39
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 39
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 3
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 8
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 49
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 81
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 79
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 63
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 36
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 91
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 76
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 78
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 81
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 23
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 77
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 59
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 39
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 4,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 95
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 39
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 73
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 14
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 49
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 24
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 35
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 31
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 56
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 84
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 29
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 43
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 44
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 22
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 87
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 5
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 16
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 41
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 24
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 68
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 5,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 76
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 60
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 17
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 67
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 54
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 53
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 73
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 5
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 1
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 20
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 96
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 96
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 5
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 59
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 37
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 16
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 76
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 6
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 37
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 89
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 6,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 22
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 39
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 96
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 2
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 62
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 15
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 70
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 79
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 7
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 17
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 22
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 69
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 36
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 26
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 16
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 35
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 97
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 7
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 35
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 68
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 7,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 1
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 8
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 7
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 6
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 100
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 66
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 65
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 10
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 21
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 63
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 25
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 55
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 47
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 39
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 76
+      }
+     ],
+     "choix": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 92
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 93
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 6
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 73
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 49
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 8,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 82
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 81
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 6
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 80
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 7
+      }
+     ],
+     "choix": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 32
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 69
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 3
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 59
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 89
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 17
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 34
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 4
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 48
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 55
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "robot": 3,
+     "nom": "Robot Rouge 2",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 85
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 86
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 94
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 94
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 68
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 9,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 6
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 19
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 31
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 61
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 12
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 23
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 4
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 87
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 44
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 4
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 92
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 66
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 99
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 12
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 5
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 10,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 73
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 71
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 71
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 10
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 8
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 59
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 79
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 77
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 90
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 33
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 65
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 49
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 11
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 21
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 53
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 11,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 21
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 20
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 13
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 96
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 90
+      }
+     ],
+     "choix": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "robot": 1,
+     "nom": "Robot Bleu 2",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 18
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 19
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 66
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 35
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 97
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 75
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 35
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 86
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 53
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 91
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 12,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 31
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 49
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 62
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 73
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 26
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 90
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 27
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 62
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 90
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 75
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 13,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 6
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 83
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 30
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 94
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 52
+      }
+     ],
+     "choix": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 100
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 24
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 91
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 34
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 25
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 14,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 94
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 16
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 24
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 55
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 41
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 1
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 87
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 58
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 75
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 46
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 15,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 10
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 63
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 49
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 96
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 83
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 56
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 36
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 16
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 10
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 57
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 16,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 87
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 38
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 99
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 87
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 48
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 8
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 86
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 66
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 64
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 38
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 17,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 23
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 72
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 16
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 84
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 48
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 40
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 83
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 59
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 72
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 39
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 18,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 46
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 95
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 71
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 70
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 97
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 7
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 65
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 18
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 6
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 32
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 19,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 15
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 58
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 46
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 99
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 70
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 88
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 90
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 73
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 15
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 15
+      }
+     ],
+     "choix": [
+      0,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "tour": 20,
+   "mains": [
+    {
+     "robot": 0,
+     "nom": "Robot Bleu 1",
+     "cartes": [
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 19
+      },
+      {
+       "action": "AVANCER",
+       "vitesse": 96
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 76
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 17
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 25
+      }
+     ],
+     "choix": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "robot": 2,
+     "nom": "Robot Rouge 1",
+     "cartes": [
+      {
+       "action": "AVANCER",
+       "vitesse": 26
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 33
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 53
+      },
+      {
+       "action": "TOURNER_GAUCHE",
+       "vitesse": 48
+      },
+      {
+       "action": "TOURNER_DROITE",
+       "vitesse": 4
+      }
+     ],
+     "choix": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "terminee": true,
+  "gagnant": "bleu",
+  "victoire": "elimination",
+  "cartes_jouees": 172
+ }
+}

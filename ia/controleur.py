@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 18/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Contrôleur qui fait décider le perceptron, sans exploration aléatoire.
 
 Deux façons de décider :
@@ -94,19 +94,6 @@ class ControleurRobot:
 
     # ----- mode jeu : 5 cartes tirées, 3 gardées -----
 
-    def score_carte(self, jeu, robot, carte, cartes_precedentes=(), etat_initial=None):
-        """
-        Role : calcule l'activation du perceptron pour une carte.
-        Entrees : jeu (Jeu), robot (Robot), carte (Carte), cartes_precedentes (itérable de Carte), etat_initial (x, y, orientation) ou aucun
-        Sorties : flottant
-        Pré-requis : la carte doit être compatible avec le contrôleur
-        """
-        actions = [precedente.action for precedente in cartes_precedentes]
-        return self.perceptron.calculer(extraire_caracteristiques(
-            jeu, robot, carte.action, carte.vitesse, actions,
-            self._contextes_tour.get(id(robot)), etat_initial,
-        ))
-
     def caracteristiques_sequence(self, jeu, robot, cartes):
         """
         Role : calcule les caractéristiques de chaque carte d'une main dans l'état simulé où elle sera jouée.
@@ -149,15 +136,6 @@ class ControleurRobot:
         Pré-requis : le robot doit avoir une main
         """
         return self._scores_sequence(jeu, robot, jeu.mains.get(id(robot), []))
-
-    def _score_main(self, jeu, robot, cartes):
-        """
-        Role : additionne les activations des cartes d'une main.
-        Entrees : jeu (Jeu), robot (Robot), cartes (itérable)
-        Sorties : flottant
-        Pré-requis : les cartes doivent être valides
-        """
-        return sum(score for _, score in self._scores_sequence(jeu, robot, cartes))
 
     def mains_candidates(self, jeu, robot, cartes):
         """

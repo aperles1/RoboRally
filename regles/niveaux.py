@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 18/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Niveaux de test progressifs (petits plateaux, un robot, un objectif) pour l'apprentissage du perceptron.
 
 Chaque niveau ajoute une difficulté : objectif seul, mur, tapis qui accélère,
@@ -126,15 +126,3 @@ NIVEAUX = (
     ),
 )
 
-
-def niveau_par_nom(nom):
-    """
-    Role : retrouve un niveau à partir de son nom.
-    Entrees : nom (str)
-    Sorties : Niveau
-    Pré-requis : le nom fait partie de NIVEAUX
-    """
-    for niveau in NIVEAUX:
-        if niveau.nom == nom:
-            return niveau
-    raise ValueError(f"Niveau inconnu : {nom}")

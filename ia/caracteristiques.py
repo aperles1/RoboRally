@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 18/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Caractéristiques locales et normalisées dans [-1, 1] que le perceptron utilise pour juger une action (plateau et adversaires).
 
 Ce sont des perceptions locales : le robot sait s'il se rapproche à vol d'oiseau,
@@ -180,7 +180,7 @@ def _obstacle_devant(jeu, position, orientation):
 
 def preparer_contexte(jeu, robot):
     """
-    Role : rassemble les ennemis, les drapeaux et l'objectif du robot.
+    Role : rassemble les ennemis et l'objectif du robot.
     Entrees : `jeu` (partie en cours), `robot` (robot évalué).
     Sorties : contexte de décision (`dict`).
     Pré-requis : `jeu` et `robot` doivent appartenir à la partie en cours.
@@ -196,29 +196,22 @@ def preparer_contexte(jeu, robot):
         if drapeau.couleur_origine != robot.couleur
         and drapeau.equipe_capture != robot.couleur
     ]
-    objectif, objectif_drapeau = _objectif(robot, drapeaux, ennemis)
-    return {
-        "ennemis": ennemis,
-        "drapeaux": drapeaux,
-        "objectif": objectif,
-        "objectif_drapeau": objectif_drapeau,
-    }
+    return {"ennemis": ennemis, "objectif": _objectif(robot, drapeaux, ennemis)}
 
 
 def _objectif(robot, drapeaux, ennemis):
     """
     Role : choisit le drapeau adverse, puis l'ennemi le plus proche.
     Entrees : `robot` (robot évalué), `drapeaux` (positions des drapeaux disponibles), `ennemis` (robots adverses).
-    Sorties : cible et indicateur de cible-drapeau (`tuple`).
+    Sorties : coordonnées de la cible (`tuple`).
     Pré-requis : `robot` doit fournir ses coordonnées.
     """
     if drapeaux:
-        cible = min(drapeaux, key=lambda p: _distance(robot.x, robot.y, p))
-        return cible, True
+        return min(drapeaux, key=lambda p: _distance(robot.x, robot.y, p))
     if ennemis:
         positions = [(ennemi.x, ennemi.y) for ennemi in ennemis]
-        return min(positions, key=lambda p: _distance(robot.x, robot.y, p)), False
-    return (robot.x, robot.y), False
+        return min(positions, key=lambda p: _distance(robot.x, robot.y, p))
+    return robot.x, robot.y
 
 
 def _distance(x, y, position):
@@ -260,8 +253,6 @@ def _alignement(orientation, position, objectif):
     return max(-1.0, min(1.0, (
         orientation.value[0] * dx + orientation.value[1] * dy
     ) / longueur))
-
-
 
 
 def _position_deja_visee(robot, action, etat_initial):

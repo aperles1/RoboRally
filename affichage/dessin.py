@@ -1,15 +1,12 @@
-from __future__ import annotations
-
 """
 Auteur : Perles Alexis
-Date de dernière modification : 10/11/2026
-Contenu : Construit le plateau et gère son affichage pygame.
-"""
-
-"""Création du plateau et affichage pygame.
+Date de dernière modification : 25/11/2026
+Contenu : Gère l'affichage pygame du plateau.
 
 Le rendu est séparé des règles : aucune décision de jeu n'est prise ici.
 """
+
+from __future__ import annotations
 
 from pathlib import Path
 
@@ -21,10 +18,9 @@ except ImportError:
 from entites.direction import Direction
 from regles.jeu import Jeu
 from entites.type_case import TypeCase
-from regles.generation import TAILLE_PLATEAU, creer_plateau
+from regles.generation import TAILLE_PLATEAU
 
 TAILLE_CASE = 60
-TAILLE_PLATEAU = 12
 MARGE = 24
 PANNEAU = 360
 LARGEUR = TAILLE_PLATEAU * TAILLE_CASE + MARGE * 3 + PANNEAU
@@ -104,7 +100,21 @@ def dessiner(
     """
     fenetre.fill(FOND)
     decalage_x, decalage_y = _origine_affichage(fenetre)
-    origine = (decalage_x + MARGE, decalage_y + MARGE)
+    dessiner_plateau(fenetre, jeu, murs, images, (decalage_x + MARGE, decalage_y + MARGE))
+    if panneau:
+        _dessiner_panneau(fenetre, jeu)
+    if victoire and jeu.equipe_gagnante is not None:
+        _dessiner_victoire(fenetre, jeu.equipe_gagnante)
+
+
+def dessiner_plateau(fenetre, jeu, murs, images, origine):
+    """
+    Role : dessine les cases, les murs, les drapeaux et les robots actifs, à partir d'un coin du plateau.
+    Entrees : `fenetre` (`pygame.Surface`), `jeu` (`Jeu`), `murs` (`dict`), `images` (`dict[str, pygame.Surface]`),
+              `origine` (`tuple[int, int]`) : position en pixels du coin haut gauche du plateau.
+    Sorties : rien (`None`).
+    Pré-requis : pygame doit être initialisé (au moins pygame.font) et `jeu` doit fournir ses éléments.
+    """
     for y, ligne in enumerate(jeu.cases):
         for x, case in enumerate(ligne):
             rectangle = pygame.Rect(origine[0] + x * TAILLE_CASE, origine[1] + y * TAILLE_CASE, TAILLE_CASE, TAILLE_CASE)
@@ -132,10 +142,6 @@ def dessiner(
     for robot in jeu.robots:
         if not robot.est_detruit:
             _dessiner_robot(fenetre, origine[0] + robot.x * TAILLE_CASE, origine[1] + robot.y * TAILLE_CASE, robot)
-    if panneau:
-        _dessiner_panneau(fenetre, jeu)
-    if victoire and jeu.equipe_gagnante is not None:
-        _dessiner_victoire(fenetre, jeu.equipe_gagnante)
 
 
 def _dessiner_case(fenetre, rectangle, type_case, images, rotation):
@@ -246,6 +252,10 @@ def _dessiner_robot(fenetre: pygame.Surface, x: int, y: int, robot) -> None:
     pointe = (centre[0] + dx * 25, centre[1] + dy * 25)
     pygame.draw.line(fenetre, (25, 28, 33), centre, pointe, 7)
     _fleche(fenetre, pointe, robot.orientation, 9, (25, 28, 33))
+    numero = robot.nom.split()[-1]
+    pygame.draw.circle(fenetre, (235, 240, 245), centre, 10)
+    texte = pygame.font.SysFont(POLICE, 16, bold=True).render(numero, True, (25, 28, 33))
+    fenetre.blit(texte, texte.get_rect(center=centre))
 
 
 def _dessiner_drapeau(fenetre, x, y, couleur, images):

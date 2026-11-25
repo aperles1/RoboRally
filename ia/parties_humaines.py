@@ -1,6 +1,6 @@
 """
 Auteur : Perles Alexis
-Date de dernière modification : 19/11/2026
+Date de dernière modification : 25/11/2026
 Contenu : Parties jouées par un humain (qui choisit les cartes de tous les robots),
           leur enregistrement, leur rejeu exact et la comparaison avec le perceptron.
 
@@ -9,10 +9,13 @@ de l'humain. On enregistre donc seulement la graine, les 5 cartes tirées pour
 chaque robot à chaque tour (pour vérification) et les 3 cartes choisies. Pour
 évaluer le perceptron, on rejoue la partie à l'identique : à chaque décision,
 le plateau est exactement celui que l'humain avait sous les yeux, et on demande
-au perceptron quelle main il aurait choisie parmi les mêmes 5 cartes.
+au perceptron quelle main il aurait choisie parmi les mêmes 5 cartes. Les coups
+humains servent de référence d'optimalité : le perceptron est optimal sur une
+décision s'il garde les mêmes 3 cartes que l'humain.
 """
 
 import json
+from collections import Counter
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
@@ -20,11 +23,14 @@ from pathlib import Path
 from entites.carte import tirer_main
 from entites.direction import ActionCarte
 from ia.caracteristiques import preparer_contexte
-from ia.entrainement import MAX_CARTES_PARTIE, qualite_main
+from ia.controleur import ControleurRobot
+from ia.entrainement import MAX_CARTES_PARTIE
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_PARTIES = RACINE / "parties_humaines"
 VERSION_FORMAT = 1
+# Les 10 mains possibles (3 cartes parmi 5), dans l'ordre de ControleurRobot.mains_candidates.
+COMBINAISONS = list(combinations(range(5), 3))
 
 NOMS_ACTIONS = {
     ActionCarte.AVANCER: "Avancer",
@@ -246,16 +252,16 @@ def rejouer(enregistrement):
         partie.jouer_tour(choix)
 
 
-def comparer_avec_perceptron(enregistrement, controleur, nom_fichier="", nom_modele=""):
+def decisions_humaines(enregistrement, controleur=None):
     """
-    Role : pour chaque décision humaine d'une partie, calcule la main que le perceptron aurait choisie
-           dans exactement le même état, et compare.
-    Entrees : enregistrement (dict), controleur (ControleurRobot), nom_fichier (str), nom_modele (str)
-    Sorties : liste de dict, une ligne par décision (voir les clés ci-dessous)
-    Pré-requis : le modèle du contrôleur a autant de poids que de caractéristiques
+    Role : rejoue une partie et décrit chaque décision humaine avec les 10 mains possibles.
+    Entrees : enregistrement (dict) ; controleur (ControleurRobot ou None) : sert seulement à
+              calculer les caractéristiques, comme le perceptron en jeu
+    Sorties : générateur de dict : tour, robot, equipe, cartes (5 Carte), choix (3 indices triés),
+              candidats (vecteur Phi de chaque main, dans l'ordre de COMBINAISONS)
+    Pré-requis : la partie a été jouée avec le même moteur (sinon ValueError, voir rejouer)
     """
-    combinaisons = list(combinations(range(5), 3))
-    lignes = []
+    controleur = controleur or ControleurRobot()
     for decision in rejouer(enregistrement):
         jeu, robot, cartes = decision["partie"].jeu, decision["robot"], decision["cartes"]
         if decision["premiere_du_tour"]:
@@ -263,35 +269,72 @@ def comparer_avec_perceptron(enregistrement, controleur, nom_fichier="", nom_mod
             controleur._contextes_tour = {
                 id(r): preparer_contexte(jeu, r) for r in jeu.robots if not r.est_detruit
             }
-        candidats = controleur.mains_candidates(jeu, robot, cartes)
-        poids, biais = controleur.perceptron.poids_decision()
-        scores = [3 * biais + sum(w * x for w, x in zip(poids, phi)) for _, phi in candidats]
-        i_perceptron = max(range(len(scores)), key=scores.__getitem__)
-        i_humain = combinaisons.index(tuple(sorted(decision["choix"])))
-        humain, perceptron = combinaisons[i_humain], combinaisons[i_perceptron]
-
-        objectif = preparer_contexte(jeu, robot)["objectif"]
-        qualites = [qualite_main(jeu, robot, main, objectif) for main, _ in candidats]
-        meilleure = min(qualites)
-
-        sequence_humaine = [cartes[k].action for k in ordre_de_jeu(cartes, humain)]
-        sequence_perceptron = [cartes[k].action for k in ordre_de_jeu(cartes, perceptron)]
-        lignes.append({
-            "modele": nom_modele,
-            "fichier": nom_fichier,
-            "graine": enregistrement["graine"],
+        yield {
             "tour": decision["tour"],
             "robot": robot.nom,
             "equipe": robot.couleur,
-            "cartes_tirees": " | ".join(decrire_carte(c) for c in cartes),
-            "main_humaine": " > ".join(decrire_carte(cartes[k]) for k in ordre_de_jeu(cartes, humain)),
-            "main_perceptron": " > ".join(decrire_carte(cartes[k]) for k in ordre_de_jeu(cartes, perceptron)),
-            "meme_main": int(humain == perceptron),
-            "meme_sequence": int(sequence_humaine == sequence_perceptron),
-            "cartes_communes": len(set(humain) & set(perceptron)),
-            "rang_main_humaine": 1 + sum(s > scores[i_humain] for s in scores),
-            "ecart_score": round(scores[i_perceptron] - scores[i_humain], 4),
-            "humain_optimal_oracle": int(qualites[i_humain] == meilleure),
-            "perceptron_optimal_oracle": int(qualites[i_perceptron] == meilleure),
-        })
-    return lignes
+            "cartes": cartes,
+            "choix": tuple(sorted(decision["choix"])),
+            "candidats": [phi for _, phi in controleur.mains_candidates(jeu, robot, cartes)],
+        }
+
+
+def comparer_decision(decision, poids, biais):
+    """
+    Role : compare la main humaine à celle que choisirait un perceptron de poids donnés.
+           La main humaine est la référence : le perceptron est optimal s'il garde les mêmes cartes.
+    Entrees : decision (dict produit par decisions_humaines), poids (list), biais (float)
+    Sorties : dict : mains, perceptron_optimal (0/1), meme_sequence (0/1), cartes_communes (0 à 3),
+              rang_main_humaine (1 à 10), ecart_score
+    Pré-requis : poids a une valeur par caractéristique
+    """
+    cartes, candidats = decision["cartes"], decision["candidats"]
+    nombre = len(decision["choix"])
+    scores = [nombre * biais + sum(w * x for w, x in zip(poids, phi)) for phi in candidats]
+    i_perceptron = max(range(len(scores)), key=scores.__getitem__)
+    i_humain = COMBINAISONS.index(decision["choix"])
+    humain, perceptron = COMBINAISONS[i_humain], COMBINAISONS[i_perceptron]
+    # Les mains sont comparées par la valeur des cartes (action, vitesse) et non par leur
+    # position : deux cartes identiques tirées en double sont interchangeables.
+    communes = sum((_valeurs(cartes, humain) & _valeurs(cartes, perceptron)).values())
+    sequence_humaine = [cartes[k].action for k in ordre_de_jeu(cartes, humain)]
+    sequence_perceptron = [cartes[k].action for k in ordre_de_jeu(cartes, perceptron)]
+    return {
+        "cartes_tirees": " | ".join(decrire_carte(c) for c in cartes),
+        "main_humaine": " > ".join(decrire_carte(cartes[k]) for k in ordre_de_jeu(cartes, humain)),
+        "main_perceptron": " > ".join(decrire_carte(cartes[k]) for k in ordre_de_jeu(cartes, perceptron)),
+        "perceptron_optimal": int(communes == nombre),
+        "meme_sequence": int(sequence_humaine == sequence_perceptron),
+        "cartes_communes": communes,
+        "rang_main_humaine": 1 + sum(s > scores[i_humain] for s in scores),
+        "ecart_score": round(scores[i_perceptron] - scores[i_humain], 4),
+    }
+
+
+def comparer_avec_perceptron(enregistrement, controleur, nom_fichier=""):
+    """
+    Role : pour chaque décision humaine d'une partie, calcule la main que le perceptron aurait choisie
+           dans exactement le même état, et compare.
+    Entrees : enregistrement (dict), controleur (ControleurRobot), nom_fichier (str)
+    Sorties : liste de dict, une ligne par décision
+    Pré-requis : le modèle du contrôleur a autant de poids que de caractéristiques
+    """
+    poids, biais = controleur.perceptron.poids_decision()
+    return [
+        {
+            "fichier": nom_fichier, "graine": enregistrement["graine"], "tour": decision["tour"],
+            "robot": decision["robot"], "equipe": decision["equipe"],
+            **comparer_decision(decision, poids, biais),
+        }
+        for decision in decisions_humaines(enregistrement, controleur)
+    ]
+
+
+def _valeurs(cartes, indices):
+    """
+    Role : décrit une main par la valeur de ses cartes, sans tenir compte de leur position.
+    Entrees : cartes (list de Carte) : les 5 cartes tirées ; indices (itérable d'int) : cartes gardées
+    Sorties : Counter : nombre de cartes par couple (action, vitesse)
+    Pré-requis : les indices désignent des cartes de la liste
+    """
+    return Counter((cartes[k].action.name, cartes[k].vitesse) for k in indices)
