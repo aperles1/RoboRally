@@ -1,4 +1,0 @@
-streamlit>=1.40
-plotly>=5.20
-pandas>=2.0
-pygame>=2.5

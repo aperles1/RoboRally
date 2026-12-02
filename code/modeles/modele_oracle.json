@@ -1,0 +1,70 @@
+{
+  "type": "perceptron",
+  "poids": [
+    0.22355298991216427,
+    0.1777192431853941,
+    0.09584212343215717,
+    0.029435387978980133,
+    -0.20426527559356888,
+    -1.5617314257226373,
+    0.25326255677632487,
+    -0.10791684246863502,
+    -0.1049978903762704,
+    -0.21097004334317784,
+    -0.004802270722258142,
+    -0.06866249856161671,
+    -1.2405661462928719,
+    -0.5513482413411173,
+    0.19903340876835746,
+    -0.031276130566532306
+  ],
+  "biais": 0.0,
+  "taux_apprentissage": 0.1,
+  "statistiques": {
+    "exemples": 26071,
+    "erreurs": 10057,
+    "caracteristiques": [
+      "rapprochement",
+      "alignement",
+      "avance",
+      "vitesse",
+      "bloque",
+      "chute",
+      "tapis_favorable",
+      "obstacle_devant",
+      "rotation_opposee",
+      "position_deja_visee",
+      "action_repetee",
+      "rotation_sans_avancer",
+      "expose_tir",
+      "tir_mortel",
+      "cible_en_ligne",
+      "case_occupee"
+    ],
+    "depart": "poids initiaux",
+    "parties_plateau": 500,
+    "regle_plateau": "main",
+    "cout_degat": 2,
+    "gain_touche": 1,
+    "evaluation_plateau_avant": {
+      "parties": 50,
+      "victoires_drapeaux": 0.0,
+      "parties_terminees": 0.78,
+      "cartes_moyennes": 418.1,
+      "drapeaux_captures_moyens": 2.14,
+      "chutes_par_partie": 1.24,
+      "morts_tir_par_partie": 1.2,
+      "taux_erreur": 0.7334499854184894
+    },
+    "evaluation_plateau_apres": {
+      "parties": 50,
+      "victoires_drapeaux": 0.42,
+      "parties_terminees": 1.0,
+      "cartes_moyennes": 152.72,
+      "drapeaux_captures_moyens": 2.8,
+      "chutes_par_partie": 0.18,
+      "morts_tir_par_partie": 1.74,
+      "taux_erreur": 0.25773195876288657
+    }
+  }
+}

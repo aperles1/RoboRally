@@ -1,0 +1,48 @@
+{
+  "type": "perceptron",
+  "poids": [
+    0.10937407952871922,
+    0.02024949154919655,
+    0.07562592047128273,
+    0.0,
+    -0.26491899852721934,
+    -0.3315316642120766,
+    0.09773195876288811,
+    -0.025139911634756387,
+    -0.09726067746687506,
+    0.14527245949927609,
+    0.023328424153166268,
+    1.4727540500736378e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biais": 0.05746686303387489,
+  "taux_apprentissage": 0.1,
+  "statistiques": {
+    "exemples": 6790,
+    "erreurs": 775,
+    "caracteristiques": [
+      "rapprochement",
+      "alignement",
+      "avance",
+      "vitesse",
+      "bloque",
+      "chute",
+      "tapis_favorable",
+      "obstacle_devant",
+      "rotation_opposee",
+      "position_deja_visee",
+      "action_repetee",
+      "rotation_sans_avancer",
+      "expose_tir",
+      "tir_mortel",
+      "cible_en_ligne",
+      "case_occupee"
+    ],
+    "epoques": 56,
+    "reussite_moyenne_evaluation": 1.0,
+    "precision_moyenne": 0.873
+  }
+}
